@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Icones PWA - Confeitaria Pro</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #10b981;
+      margin-bottom: 10px;
+    }
+    canvas {
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      margin: 20px 0;
+      display: block;
+    }
+    button {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 10px 10px 10px 0;
+    }
+    button:hover {
+      background: #059669;
+    }
+    .info {
+      background: #e0f2fe;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 4px solid #0284c7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Gerador de Icones PWA</h1>
+    <p>Gere os icones necessarios para a instalacao do app Android.</p>
+
+    <div class="info">
+      <strong>Instrucoes:</strong>
+      <ol>
+        <li>Clique nos botoes abaixo para gerar cada icone</li>
+        <li>Salve cada imagem na pasta <code>public/icons/</code></li>
+        <li>Mantenha os nomes exatos: <code>icon-192x192.png</code> e <code>icon-512x512.png</code></li>
+      </ol>
+    </div>
+
+    <h3>Icone 192x192</h3>
+    <canvas id="canvas192" width="192" height="192"></canvas>
+    <button onclick="generateIcon(192)">Gerar 192x192</button>
+    <button onclick="downloadIcon(192)">Download 192x192</button>
+
+    <h3>Icone 512x512</h3>
+    <canvas id="canvas512" width="512" height="512"></canvas>
+    <button onclick="generateIcon(512)">Gerar 512x512</button>
+    <button onclick="downloadIcon(512)">Download 512x512</button>
+  </div>
+
+  <script>
+    function generateIcon(size) {
+      const canvas = document.getElementById(`canvas${size}`);
+      const ctx = canvas.getContext('2d');
+
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#10b981');
+      gradient.addColorStop(1, '#059669');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // Chef hat icon (simplified)
+      ctx.fillStyle = 'white';
+      const scale = size / 192;
+
+      // Hat top
+      ctx.beginPath();
+      ctx.arc(size * 0.5, size * 0.35, size * 0.12, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hat body
+      ctx.beginPath();
+      ctx.roundRect(size * 0.3, size * 0.4, size * 0.4, size * 0.35, size * 0.05);
+      ctx.fill();
+
+      // Initial letter
+      ctx.font = `bold ${size * 0.3}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'white';
+      ctx.fillText('C', size * 0.5, size * 0.6);
+    }
+
+    function downloadIcon(size) {
+      const canvas = document.getElementById(`canvas${size}`);
+      const link = document.createElement('a');
+      link.download = `icon-${size}x${size}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // Generate icons on load
+    window.onload = () => {
+      generateIcon(192);
+      generateIcon(512);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "name": "Confeitaria Pro - Calculadora de Custos",
+  "description": "Uma aplicação PWA-ready para confeiteiros calcularem custos de receitas, margem de lucro e preço de venda com precisão e facilidade.",
+  "requestFramePermissions": []
+}
